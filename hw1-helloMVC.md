@@ -31,6 +31,8 @@
 		<tr>
 		    <td class="category">성별</td>
 		    <td class="user-info">
+                        <!-- 성별을 선택하지 않더라도 에러가 나지 않도록 default 값으로 none을 지정 -->
+                        <input type="hidden" name="gender" value="none" />
 		        <input type="radio" name="gender" value="male" /> 남자
 			<input type="radio" name="gender" value="female" /> 여자
 		    </td>
@@ -81,9 +83,16 @@ public class DoRegister extends HttpServlet {
 	service.addCustomer(customer);
 		
 	String page;
-	page ="/view/registerSuccess.jsp";
-		
-	request.setAttribute("customer", customer);
+        /* 필수 입력 값들이 채워져있지 않다면 다시 값을 채우도록 유도 */
+	if (id.isBlank() || password.isBlank() || name.isBlank()) {
+		page = "/view/registerFail.jsp";
+		System.out.println("Please fill in the blanks");
+	}
+	else {
+		page = "/view/registerSuccess.jsp";
+		service.addCustomer(customer);
+		request.setAttribute("customer", customer);			
+	}
 		
 	RequestDispatcher dispatcher = request.getRequestDispatcher(page);
 	dispatcher.forward(request, response);
@@ -109,7 +118,18 @@ public class DoRegister extends HttpServlet {
 ```
 ### 결과물
 <img src="https://github.com/coding-Benny/web-framework-i/blob/master/hw1-helloMVC/images/register-success.PNG" width="800" height="250" alt="register-success">
-
+### 2-3. Create registerFail.jsp
+과제의 요구사항에는 없었으나, 필수 입력값들이 입력되어야 가입이 성공적으로 진행되도록 만들어야 한다고 생각하여 ID, 비밀번호, 이름이 입력되지 않은 경우에는 가입 실패 페이지로 이동하여 다시 가입 페이지로 돌아가 값을 채우도록 유도하였다.
+```
+<h1>Failed to join</h1>
+You have to fill in at least ID, Password and Name..
+<p>
+	<a href="/hw1-helloMVC/view/registerForm.jsp"> try again </a><br>
+	<a href="/hw1-helloMVC/index.jsp"> go to home page </a>
+</p>
+```
+### 결과물
+<img src="https://github.com/coding-Benny/web-framework-i/blob/master/hw1-helloMVC/images/register-fail.PNG" width="800" height="250" alt="register-fail">
 ***
 ## 3. 나머지 실행화면
 - 메인 페이지<br>
@@ -120,3 +140,5 @@ public class DoRegister extends HttpServlet {
 <img src="https://github.com/coding-Benny/web-framework-i/blob/master/hw1-helloMVC/images/login-success.PNG" width="800" height="150" alt="login-success"><br>
 - 로그인 실패했을 경우
 <img src="https://github.com/coding-Benny/web-framework-i/blob/master/hw1-helloMVC/images/login-failed.PNG" width="800" height="150" alt="login-failed">
+## 4. 느낀점
+다시 생각해보니 애초에 가입 페이지에서 필수 값들이 입력되지 않았다면 가입 완료 페이지로 넘어가지 않도록 하고 값을 채우라는 표시를 하는 것이 더 나은 선택지였다고 생각한다. 또한 ID 중복 확인 기능도 추가가 필요해 보인다.
