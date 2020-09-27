@@ -1,5 +1,5 @@
 # hw1-helloMVC Report
-회원가입 기능 추가하기
+기존 로그인 양식에 회원가입 양식을 추가하고, 성공적으로 register 버튼을 눌러 가입을 마치면 사용자가 입력한 정보를 확인할 수 있도록 한다.
 ## 1. 회원가입 양식 만들기
 간단한 회원가입 form을 table에 담아 깔끔하게 만든다.
 ```
@@ -91,7 +91,7 @@ public class DoRegister extends HttpServlet {
 }
 ```
 ### 2-2. Create registerSuccess.jsp
-고객이 입력한 정보를 확인할 수 있는 페이지를 만든다.
+사용자가 입력한 정보를 확인할 수 있는 페이지를 만든다.
 ```
 <!-- /hw1-helloMVC/WebContent/view/registerSuccess.jsp -->
 
