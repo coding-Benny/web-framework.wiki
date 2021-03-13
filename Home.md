@@ -1,1 +1,2 @@
-Welcome to the web-framework-i wiki!
+# Welcome 🎉
+ This is a wiki related to web-framework class in Hansung Univ.
